@@ -5,6 +5,7 @@ import org.springframework.stereotype.Service;
 import tn.esprit.autoloc.domain.Maintenance;
 import tn.esprit.autoloc.repository.MaintenanceRepository;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.NoSuchElementException;
 
@@ -43,5 +44,10 @@ public class MaintenanceServiceImpl implements IMaintenanceService {
     @Override
     public List<Maintenance> findAll() {
         return maintenanceRepository.findAll();
+    }
+
+    @Override
+    public List<Maintenance> findByDateFinEntre(LocalDate debut, LocalDate fin) {
+        return maintenanceRepository.findByDateFinBetween(debut, fin);
     }
 }

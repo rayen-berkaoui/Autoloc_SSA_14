@@ -1,0 +1,1251 @@
+{
+  "info": {
+    "name": "AutoLoc - Atelier Keywords",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base",
+      "value": "http://localhost:8081/api"
+    },
+    {
+      "key": "idAgence",
+      "value": "1"
+    },
+    {
+      "key": "idVehicule",
+      "value": "1"
+    },
+    {
+      "key": "idClient",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "0 - Données de test (exécuter une seule fois)",
+      "item": [
+        {
+          "name": "Créer agence Tunis",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/agences",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "agences"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"AutoLoc Tunis Centre\",\n  \"ville\": \"Tunis\",\n  \"adresse\": \"12 Avenue Habib Bourguiba\",\n  \"telephone\": \"71123456\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"201 Created\", () => pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set(\"idAgence\", pm.response.json().idAgence);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Créer agence Sousse",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/agences",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "agences"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"AutoLoc Sousse Corniche\",\n  \"ville\": \"Sousse\",\n  \"adresse\": \"5 Boulevard de la Corniche\",\n  \"telephone\": \"73123456\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"201 Created\", () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Créer véhicule Renault Clio",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/vehicules",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "vehicules"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"immatriculation\": \"111 TUN 1001\",\n  \"marque\": \"Renault\",\n  \"modele\": \"Clio\",\n  \"categorie\": \"CITADINE\",\n  \"tarifJournalier\": 45.0,\n  \"statut\": \"DISPONIBLE\",\n  \"agence\": {\n    \"idAgence\": \"{{idAgence}}\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"201 Created\", () => pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set(\"idVehicule\", pm.response.json().idVehicule);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Créer véhicule Peugeot 3008",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/vehicules",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "vehicules"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"immatriculation\": \"222 TUN 2002\",\n  \"marque\": \"Peugeot\",\n  \"modele\": \"3008\",\n  \"categorie\": \"SUV\",\n  \"tarifJournalier\": 120.0,\n  \"statut\": \"LOUE\",\n  \"agence\": {\n    \"idAgence\": \"{{idAgence}}\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"201 Created\", () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Créer véhicule Renault Megane",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/vehicules",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "vehicules"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"immatriculation\": \"333 TUN 3003\",\n  \"marque\": \"Renault\",\n  \"modele\": \"Megane\",\n  \"categorie\": \"BERLINE\",\n  \"tarifJournalier\": 80.0,\n  \"statut\": \"DISPONIBLE\",\n  \"agence\": {\n    \"idAgence\": \"{{idAgence}}\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"201 Created\", () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Créer véhicule Kia Sportage",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/vehicules",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "vehicules"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"immatriculation\": \"444 TUN 4004\",\n  \"marque\": \"Kia\",\n  \"modele\": \"Sportage\",\n  \"categorie\": \"SUV\",\n  \"tarifJournalier\": 95.0,\n  \"statut\": \"DISPONIBLE\",\n  \"agence\": {\n    \"idAgence\": \"{{idAgence}}\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"201 Created\", () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Créer véhicule Renault Kangoo",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/vehicules",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "vehicules"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"immatriculation\": \"555 TUN 5005\",\n  \"marque\": \"Renault\",\n  \"modele\": \"Kangoo\",\n  \"categorie\": \"UTILITAIRE\",\n  \"tarifJournalier\": 110.0,\n  \"statut\": \"MAINTENANCE\",\n  \"agence\": {\n    \"idAgence\": \"{{idAgence}}\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"201 Created\", () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Créer client",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/clients",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "clients"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"Ben Salah\",\n  \"prenom\": \"Amine\",\n  \"email\": \"amine.bensalah@example.com\",\n  \"telephone\": \"22123456\",\n  \"numPermis\": \"PERMIS-0001\",\n  \"dateInscription\": \"2026-01-10\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"201 Created\", () => pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set(\"idClient\", pm.response.json().idClient);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Créer réservation (mars 2026)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/reservations",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "reservations"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"dateDebut\": \"2026-03-01\",\n  \"dateFin\": \"2026-03-05\",\n  \"statut\": \"TERMINEE\",\n  \"vehicule\": {\n    \"idVehicule\": \"{{idVehicule}}\"\n  },\n  \"client\": {\n    \"idClient\": \"{{idClient}}\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"201 Created\", () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Créer réservation (juillet 2026)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/reservations",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "reservations"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"dateDebut\": \"2026-07-10\",\n  \"dateFin\": \"2026-07-15\",\n  \"statut\": \"TERMINEE\",\n  \"vehicule\": {\n    \"idVehicule\": \"{{idVehicule}}\"\n  },\n  \"client\": {\n    \"idClient\": \"{{idClient}}\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"201 Created\", () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Créer réservation (janvier 2027)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/reservations",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "reservations"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"dateDebut\": \"2027-01-05\",\n  \"dateFin\": \"2027-01-12\",\n  \"statut\": \"CONFIRMEE\",\n  \"vehicule\": {\n    \"idVehicule\": \"{{idVehicule}}\"\n  },\n  \"client\": {\n    \"idClient\": \"{{idClient}}\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"201 Created\", () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Créer maintenance (avril 2026)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/maintenances",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "maintenances"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"dateDebut\": \"2026-04-01\",\n  \"dateFin\": \"2026-04-03\",\n  \"description\": \"Vidange\",\n  \"vehicule\": {\n    \"idVehicule\": \"{{idVehicule}}\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"201 Created\", () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Créer maintenance (septembre 2026)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/maintenances",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "maintenances"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"dateDebut\": \"2026-09-10\",\n  \"dateFin\": \"2026-09-20\",\n  \"description\": \"Changement plaquettes\",\n  \"vehicule\": {\n    \"idVehicule\": \"{{idVehicule}}\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"201 Created\", () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Créer maintenance (février 2027)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/maintenances",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "maintenances"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"dateDebut\": \"2027-02-01\",\n  \"dateFin\": \"2027-02-04\",\n  \"description\": \"Contrôle technique\",\n  \"vehicule\": {\n    \"idVehicule\": \"{{idVehicule}}\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"201 Created\", () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Partie I - Recherches simples",
+      "item": [
+        {
+          "name": "1 - Véhicules par marque (Renault)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/vehicules/marque/Renault",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "vehicules",
+                "marque",
+                "Renault"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"200 OK\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Réponse = tableau\", () => pm.expect(pm.response.json()).to.be.an(\"array\"));",
+                  "pm.test(\"Toutes de marque Renault\", () => pm.response.json().forEach(v => pm.expect(v.marque === \"Renault\").to.be.true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "2 - Véhicules par catégorie (SUV)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/vehicules/categorie/SUV",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "vehicules",
+                "categorie",
+                "SUV"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"200 OK\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Réponse = tableau\", () => pm.expect(pm.response.json()).to.be.an(\"array\"));",
+                  "pm.test(\"Toutes SUV\", () => pm.response.json().forEach(v => pm.expect(v.categorie === \"SUV\").to.be.true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "3 - Véhicules DISPONIBLE",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/vehicules/statut/DISPONIBLE",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "vehicules",
+                "statut",
+                "DISPONIBLE"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"200 OK\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Réponse = tableau\", () => pm.expect(pm.response.json()).to.be.an(\"array\"));",
+                  "pm.test(\"Tous DISPONIBLE\", () => pm.response.json().forEach(v => pm.expect(v.statut === \"DISPONIBLE\").to.be.true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "4 - Agences par ville (Tunis)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/agences/ville/Tunis",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "agences",
+                "ville",
+                "Tunis"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"200 OK\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Réponse = tableau\", () => pm.expect(pm.response.json()).to.be.an(\"array\"));",
+                  "pm.test(\"Toutes à Tunis\", () => pm.response.json().forEach(v => pm.expect(v.ville === \"Tunis\").to.be.true));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Partie II - Recherches partielles",
+      "item": [
+        {
+          "name": "5 - Marque contient 'nau'",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/vehicules/marque-contient/nau",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "vehicules",
+                "marque-contient",
+                "nau"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"200 OK\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Réponse = tableau\", () => pm.expect(pm.response.json()).to.be.an(\"array\"));",
+                  "pm.test(\"Marque contient nau\", () => pm.response.json().forEach(v => pm.expect(v.marque.includes(\"nau\")).to.be.true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "6 - Modèle commence par 'Me'",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/vehicules/modele-commence/Me",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "vehicules",
+                "modele-commence",
+                "Me"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"200 OK\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Réponse = tableau\", () => pm.expect(pm.response.json()).to.be.an(\"array\"));",
+                  "pm.test(\"Modèle commence par Me\", () => pm.response.json().forEach(v => pm.expect(v.modele.startsWith(\"Me\")).to.be.true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "7 - Agences dont le nom se termine par 'Centre'",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/agences/nom-termine/Centre",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "agences",
+                "nom-termine",
+                "Centre"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"200 OK\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Réponse = tableau\", () => pm.expect(pm.response.json()).to.be.an(\"array\"));",
+                  "pm.test(\"Nom se termine par Centre\", () => pm.response.json().forEach(v => pm.expect(v.nom.endsWith(\"Centre\")).to.be.true));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Partie III - Comparaisons numériques",
+      "item": [
+        {
+          "name": "8 - Tarif > 100 DT",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/vehicules/tarif/superieur?valeur=100",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "vehicules",
+                "tarif",
+                "superieur"
+              ],
+              "query": [
+                {
+                  "key": "valeur",
+                  "value": "100"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"200 OK\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Réponse = tableau\", () => pm.expect(pm.response.json()).to.be.an(\"array\"));",
+                  "pm.test(\"Tarif > 100\", () => pm.response.json().forEach(v => pm.expect(v.tarifJournalier > 100).to.be.true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "9 - Tarif < 50 DT",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/vehicules/tarif/inferieur?valeur=50",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "vehicules",
+                "tarif",
+                "inferieur"
+              ],
+              "query": [
+                {
+                  "key": "valeur",
+                  "value": "50"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"200 OK\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Réponse = tableau\", () => pm.expect(pm.response.json()).to.be.an(\"array\"));",
+                  "pm.test(\"Tarif < 50\", () => pm.response.json().forEach(v => pm.expect(v.tarifJournalier < 50).to.be.true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "10 - Tarif >= 80 DT",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/vehicules/tarif/superieur-ou-egal?valeur=80",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "vehicules",
+                "tarif",
+                "superieur-ou-egal"
+              ],
+              "query": [
+                {
+                  "key": "valeur",
+                  "value": "80"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"200 OK\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Réponse = tableau\", () => pm.expect(pm.response.json()).to.be.an(\"array\"));",
+                  "pm.test(\"Tarif >= 80\", () => pm.response.json().forEach(v => pm.expect(v.tarifJournalier >= 80).to.be.true));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Partie IV - Combinaison de critères",
+      "item": [
+        {
+          "name": "11 - Renault ET DISPONIBLE",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/vehicules/marque/Renault/statut/DISPONIBLE",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "vehicules",
+                "marque",
+                "Renault",
+                "statut",
+                "DISPONIBLE"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"200 OK\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Réponse = tableau\", () => pm.expect(pm.response.json()).to.be.an(\"array\"));",
+                  "pm.test(\"Renault et DISPONIBLE\", () => pm.response.json().forEach(v => pm.expect(v.marque === \"Renault\" && v.statut === \"DISPONIBLE\").to.be.true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "12 - SUV OU BERLINE",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/vehicules/categories?c1=SUV&c2=BERLINE",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "vehicules",
+                "categories"
+              ],
+              "query": [
+                {
+                  "key": "c1",
+                  "value": "SUV"
+                },
+                {
+                  "key": "c2",
+                  "value": "BERLINE"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"200 OK\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Réponse = tableau\", () => pm.expect(pm.response.json()).to.be.an(\"array\"));",
+                  "pm.test(\"SUV ou BERLINE\", () => pm.response.json().forEach(v => pm.expect([\"SUV\",\"BERLINE\"].includes(v.categorie)).to.be.true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "13 - Renault ET tarif < 100 DT",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/vehicules/marque/Renault/tarif-inferieur?valeur=100",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "vehicules",
+                "marque",
+                "Renault",
+                "tarif-inferieur"
+              ],
+              "query": [
+                {
+                  "key": "valeur",
+                  "value": "100"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"200 OK\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Réponse = tableau\", () => pm.expect(pm.response.json()).to.be.an(\"array\"));",
+                  "pm.test(\"Renault et tarif < 100\", () => pm.response.json().forEach(v => pm.expect(v.marque === \"Renault\" && v.tarifJournalier < 100).to.be.true));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Partie V - Dates",
+      "item": [
+        {
+          "name": "14 - Réservations débutant après le 2026-06-01",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/reservations/date-debut-apres?date=2026-06-01",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "reservations",
+                "date-debut-apres"
+              ],
+              "query": [
+                {
+                  "key": "date",
+                  "value": "2026-06-01"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"200 OK\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Réponse = tableau\", () => pm.expect(pm.response.json()).to.be.an(\"array\"));",
+                  "pm.test(\"dateDebut > 2026-06-01\", () => pm.response.json().forEach(v => pm.expect(v.dateDebut > \"2026-06-01\").to.be.true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "15 - Réservations finissant avant le 2026-12-01",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/reservations/date-fin-avant?date=2026-12-01",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "reservations",
+                "date-fin-avant"
+              ],
+              "query": [
+                {
+                  "key": "date",
+                  "value": "2026-12-01"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"200 OK\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Réponse = tableau\", () => pm.expect(pm.response.json()).to.be.an(\"array\"));",
+                  "pm.test(\"dateFin < 2026-12-01\", () => pm.response.json().forEach(v => pm.expect(v.dateFin < \"2026-12-01\").to.be.true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "16 - Maintenances finissant entre 2026-01-01 et 2026-12-31",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/maintenances/date-fin-entre?debut=2026-01-01&fin=2026-12-31",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "maintenances",
+                "date-fin-entre"
+              ],
+              "query": [
+                {
+                  "key": "debut",
+                  "value": "2026-01-01"
+                },
+                {
+                  "key": "fin",
+                  "value": "2026-12-31"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"200 OK\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Réponse = tableau\", () => pm.expect(pm.response.json()).to.be.an(\"array\"));",
+                  "pm.test(\"dateFin dans l'intervalle\", () => pm.response.json().forEach(v => pm.expect(v.dateFin >= \"2026-01-01\" && v.dateFin <= \"2026-12-31\").to.be.true));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Partie VI - Tri des résultats",
+      "item": [
+        {
+          "name": "17 - Disponibles triés par tarif croissant",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/vehicules/disponibles/tri-tarif-croissant",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "vehicules",
+                "disponibles",
+                "tri-tarif-croissant"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"200 OK\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Réponse = tableau\", () => pm.expect(pm.response.json()).to.be.an(\"array\"));",
+                  "pm.test(\"Tous DISPONIBLE\", () => pm.response.json().forEach(v => pm.expect(v.statut === \"DISPONIBLE\").to.be.true));",
+                  "pm.test(\"Tri croissant\", () => { const t = pm.response.json().map(v => v.tarifJournalier); pm.expect(t).to.eql([...t].sort((a,b)=>a-b)); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "18 - Véhicules triés par tarif décroissant",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/vehicules/tri-tarif-decroissant",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "vehicules",
+                "tri-tarif-decroissant"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"200 OK\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Réponse = tableau\", () => pm.expect(pm.response.json()).to.be.an(\"array\"));",
+                  "pm.test(\"Tri décroissant\", () => { const t = pm.response.json().map(v => v.tarifJournalier); pm.expect(t).to.eql([...t].sort((a,b)=>b-a)); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

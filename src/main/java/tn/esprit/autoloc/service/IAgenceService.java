@@ -10,4 +10,9 @@ public interface IAgenceService {
     void delete(Long id);
     Agence findById(Long id);
     List<Agence> findAll();
+
+    List<Agence> findByVille(String ville);
+    List<Agence> findByNomSeTerminantPar(String suffixe);
+
+    Agence ajouterAgenceEtAffecterVehicules(Agence agence);
 }

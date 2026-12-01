@@ -21,9 +21,26 @@ public class AgenceController {
         return ResponseEntity.status(HttpStatus.CREATED).body(agenceService.create(agence));
     }
 
+    @PostMapping("/avec-vehicules")
+    public ResponseEntity<Agence> ajouterAgenceEtAffecterVehicules(@RequestBody Agence agence) {
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(agenceService.ajouterAgenceEtAffecterVehicules(agence));
+    }
+
     @GetMapping
     public List<Agence> findAll() {
         return agenceService.findAll();
+    }
+
+    @GetMapping("/ville/{ville}")
+    public List<Agence> findByVille(@PathVariable String ville) {
+        return agenceService.findByVille(ville);
+    }
+
+    // 7. GET /api/agences/nom-termine/Centre
+    @GetMapping("/nom-termine/{suffixe}")
+    public List<Agence> findByNomSeTerminantPar(@PathVariable String suffixe) {
+        return agenceService.findByNomSeTerminantPar(suffixe);
     }
 
     @GetMapping("/{id}")

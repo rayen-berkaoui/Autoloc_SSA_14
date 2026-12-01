@@ -5,6 +5,7 @@ import org.springframework.stereotype.Service;
 import tn.esprit.autoloc.domain.Reservation;
 import tn.esprit.autoloc.repository.ReservationRepository;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.NoSuchElementException;
 
@@ -44,5 +45,15 @@ public class ReservationServiceImpl implements IReservationService {
     @Override
     public List<Reservation> findAll() {
         return reservationRepository.findAll();
+    }
+
+    @Override
+    public List<Reservation> findByDateDebutApres(LocalDate date) {
+        return reservationRepository.findByDateDebutAfter(date);
+    }
+
+    @Override
+    public List<Reservation> findByDateFinAvant(LocalDate date) {
+        return reservationRepository.findByDateFinBefore(date);
     }
 }

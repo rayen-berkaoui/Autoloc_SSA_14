@@ -2,6 +2,7 @@ package tn.esprit.autoloc.service;
 
 import tn.esprit.autoloc.domain.Maintenance;
 
+import java.time.LocalDate;
 import java.util.List;
 
 public interface IMaintenanceService {
@@ -10,4 +11,6 @@ public interface IMaintenanceService {
     void delete(Long id);
     Maintenance findById(Long id);
     List<Maintenance> findAll();
+
+    List<Maintenance> findByDateFinEntre(LocalDate debut, LocalDate fin);
 }

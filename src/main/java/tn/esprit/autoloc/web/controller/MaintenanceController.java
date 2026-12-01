@@ -7,6 +7,7 @@ import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.domain.Maintenance;
 import tn.esprit.autoloc.service.IMaintenanceService;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @RestController
@@ -40,5 +41,11 @@ public class MaintenanceController {
     public ResponseEntity<Void> delete(@PathVariable Long id) {
         maintenanceService.delete(id);
         return ResponseEntity.noContent().build();
+    }
+
+    // 16. GET /api/maintenances/date-fin-entre?debut=2026-01-01&fin=2026-12-31
+    @GetMapping("/date-fin-entre")
+    public List<Maintenance> findByDateFinEntre(@RequestParam LocalDate debut, @RequestParam LocalDate fin) {
+        return maintenanceService.findByDateFinEntre(debut, fin);
     }
 }
