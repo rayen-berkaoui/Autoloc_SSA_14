@@ -1,0 +1,177 @@
+{
+  "info": {
+    "name": "AutoLoc - DTO Scénario 1 (Clients)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base",
+      "value": "http://localhost:8081/api"
+    },
+    {
+      "key": "idClient",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "1 - Ajouter un client avec toutes les informations",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base}}/clients",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "clients"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nom\": \"Ben Salah\",\n  \"prenom\": \"Amine\",\n  \"email\": \"amine@example.com\",\n  \"telephone\": \"22123456\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"201 Created\", () => pm.response.to.have.status(201));",
+              "const c = pm.response.json();",
+              "pm.test(\"Champs du ClientResponseDto\", () => pm.expect(c).to.have.all.keys(\"idClient\",\"nom\",\"prenom\",\"telephone\"));",
+              "pm.test(\"Pas d'email exposé\", () => pm.expect(pm.response.json()).to.not.have.property(\"email\"));",
+              "pm.collectionVariables.set(\"idClient\", c.idClient);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "2 - Ajouter un client sans email ni téléphone",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base}}/clients",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "clients"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nom\": \"Trabelsi\",\n  \"prenom\": \"Sarra\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"201 Created\", () => pm.response.to.have.status(201));",
+              "pm.test(\"Téléphone null\", () => pm.expect(pm.response.json().telephone).to.be.null);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "3 - Consulter un client par son identifiant",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base}}/clients/{{idClient}}",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "clients",
+            "{{idClient}}"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"200 OK\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Bon client\", () => pm.expect(pm.response.json().idClient).to.eql(Number(pm.collectionVariables.get(\"idClient\"))));",
+              "pm.test(\"Pas d'email exposé\", () => pm.expect(pm.response.json()).to.not.have.property(\"email\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Bonus - Nom et prénom manquants → 400",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base}}/clients",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "clients"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"x@example.com\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"400 Bad Request\", () => pm.response.to.have.status(400));",
+              "pm.test(\"Messages de validation\", () => pm.expect(pm.response.json()).to.have.all.keys(\"nom\",\"prenom\"));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

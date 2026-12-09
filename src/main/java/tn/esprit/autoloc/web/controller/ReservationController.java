@@ -6,6 +6,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.domain.Reservation;
 import tn.esprit.autoloc.service.IReservationService;
+import tn.esprit.autoloc.web.dto.ReservationResponseDto;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -22,9 +23,10 @@ public class ReservationController {
         return ResponseEntity.status(HttpStatus.CREATED).body(reservationService.create(reservation));
     }
 
+    // GET /api/reservations : toutes les réservations (DTO)
     @GetMapping
-    public List<Reservation> findAll() {
-        return reservationService.findAll();
+    public List<ReservationResponseDto> findAll() {
+        return reservationService.getAllReservationsDto();
     }
 
     @GetMapping("/{id}")
@@ -55,10 +57,10 @@ public class ReservationController {
         return reservationService.findByDateFinAvant(date);
     }
 
-    // JPQL : GET /api/reservations/client/{idClient}
+    // GET /api/reservations/client/{idClient} : réservations d'un client (DTO)
     @GetMapping("/client/{idClient}")
-    public List<Reservation> getReservationsByClient(@PathVariable Long idClient) {
-        return reservationService.getReservationsByClient(idClient);
+    public List<ReservationResponseDto> getReservationsByClient(@PathVariable Long idClient) {
+        return reservationService.getReservationsDtoByClient(idClient);
     }
 
     // JPQL : GET /api/reservations/count-par-client  ->  [[idClient, nom, nombre], ...]

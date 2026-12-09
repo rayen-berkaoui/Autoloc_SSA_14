@@ -3,7 +3,10 @@ package tn.esprit.autoloc.service;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import tn.esprit.autoloc.domain.Reservation;
+import org.springframework.transaction.annotation.Transactional;
 import tn.esprit.autoloc.repository.ReservationRepository;
+import tn.esprit.autoloc.web.dto.ReservationResponseDto;
+import tn.esprit.autoloc.web.mapper.ReservationMapper;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -14,6 +17,7 @@ import java.util.NoSuchElementException;
 public class ReservationServiceImpl implements IReservationService {
 
     private final ReservationRepository reservationRepository;
+    private final ReservationMapper reservationMapper;
 
     @Override
     public Reservation create(Reservation reservation) {
@@ -67,4 +71,17 @@ public class ReservationServiceImpl implements IReservationService {
         return reservationRepository.countReservationsByClient();
     }
 
+    // ===== DTO =====
+    // @Transactional : client et vehicule sont en LAZY, la session doit rester ouverte pendant le mapping
+    @Override
+    @Transactional(readOnly = true)
+    public List<ReservationResponseDto> getAllReservationsDto() {
+        return reservationMapper.toResponseDtoList(reservationRepository.findAll());
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<ReservationResponseDto> getReservationsDtoByClient(Long idClient) {
+        return reservationMapper.toResponseDtoList(reservationRepository.getReservationsByClient(idClient));
+    }
 }

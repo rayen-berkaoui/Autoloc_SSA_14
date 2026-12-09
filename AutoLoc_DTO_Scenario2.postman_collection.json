@@ -1,0 +1,112 @@
+{
+  "info": {
+    "name": "AutoLoc - DTO Scénario 2 (Réservations)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base",
+      "value": "http://localhost:8081/api"
+    },
+    {
+      "key": "idClient",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "1 - Consulter toutes les réservations",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base}}/reservations",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "reservations"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"200 OK\", () => pm.response.to.have.status(200));",
+              "const data = pm.response.json();",
+              "pm.test(\"Réponse = tableau\", () => pm.expect(data).to.be.an(\"array\"));",
+              "pm.test(\"Champs du ReservationResponseDto\", () => data.forEach(r => pm.expect(r).to.have.all.keys(\"idReservation\",\"dateDebut\",\"dateFin\",\"statut\",\"nomClient\",\"prenomClient\",\"marque\",\"modele\",\"immatriculation\")));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "2 - Consulter les réservations d'un client",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base}}/reservations/client/{{idClient}}",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "reservations",
+            "client",
+            "{{idClient}}"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"200 OK\", () => pm.response.to.have.status(200));",
+              "const data = pm.response.json();",
+              "pm.test(\"Réponse = tableau\", () => pm.expect(data).to.be.an(\"array\"));",
+              "pm.test(\"Champs du ReservationResponseDto\", () => data.forEach(r => pm.expect(r).to.have.all.keys(\"idReservation\",\"dateDebut\",\"dateFin\",\"statut\",\"nomClient\",\"prenomClient\",\"marque\",\"modele\",\"immatriculation\")));",
+              "pm.test(\"Toutes du même client\", () => pm.expect(new Set(data.map(r => r.nomClient + \" \" + r.prenomClient)).size).to.be.at.most(1));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "3 - Pas d'objets Client / Vehicule dans le JSON",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base}}/reservations",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "reservations"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"200 OK\", () => pm.response.to.have.status(200));",
+              "const data = pm.response.json();",
+              "pm.test(\"Réponse = tableau\", () => pm.expect(data).to.be.an(\"array\"));",
+              "pm.test(\"Champs du ReservationResponseDto\", () => data.forEach(r => pm.expect(r).to.have.all.keys(\"idReservation\",\"dateDebut\",\"dateFin\",\"statut\",\"nomClient\",\"prenomClient\",\"marque\",\"modele\",\"immatriculation\")));",
+              "pm.test(\"Pas de client ni de vehicule imbriqués\", () => data.forEach(r => { pm.expect(r).to.not.have.property(\"client\"); pm.expect(r).to.not.have.property(\"vehicule\"); }));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

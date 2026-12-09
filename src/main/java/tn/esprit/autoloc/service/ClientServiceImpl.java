@@ -4,6 +4,11 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import tn.esprit.autoloc.domain.Client;
 import tn.esprit.autoloc.repository.ClientRepository;
+import tn.esprit.autoloc.web.dto.ClientRequestDto;
+import tn.esprit.autoloc.web.dto.ClientResponseDto;
+import tn.esprit.autoloc.web.mapper.ClientMapper;
+
+import java.time.LocalDate;
 
 import java.util.List;
 import java.util.NoSuchElementException;
@@ -13,6 +18,7 @@ import java.util.NoSuchElementException;
 public class ClientServiceImpl implements IClientService {
 
     private final ClientRepository clientRepository;
+    private final ClientMapper clientMapper;
 
     @Override
     public Client create(Client client) {
@@ -45,5 +51,18 @@ public class ClientServiceImpl implements IClientService {
     @Override
     public List<Client> findAll() {
         return clientRepository.findAll();
+    }
+
+    // ===== DTO =====
+    @Override
+    public ClientResponseDto ajouterClient(ClientRequestDto dto) {
+        Client client = clientMapper.toEntity(dto);
+        client.setDateInscription(LocalDate.now());
+        return clientMapper.toResponseDto(clientRepository.save(client));
+    }
+
+    @Override
+    public ClientResponseDto getClient(Long id) {
+        return clientMapper.toResponseDto(findById(id));
     }
 }
