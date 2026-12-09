@@ -54,4 +54,16 @@ public class ReservationController {
     public List<Reservation> findByDateFinAvant(@RequestParam LocalDate date) {
         return reservationService.findByDateFinAvant(date);
     }
+
+    // JPQL : GET /api/reservations/client/{idClient}
+    @GetMapping("/client/{idClient}")
+    public List<Reservation> getReservationsByClient(@PathVariable Long idClient) {
+        return reservationService.getReservationsByClient(idClient);
+    }
+
+    // JPQL : GET /api/reservations/count-par-client  ->  [[idClient, nom, nombre], ...]
+    @GetMapping("/count-par-client")
+    public List<Object[]> countReservationsByClient() {
+        return reservationService.countReservationsByClient();
+    }
 }

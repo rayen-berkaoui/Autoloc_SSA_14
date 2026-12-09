@@ -172,4 +172,14 @@ public class VehiculeServiceImpl implements IVehiculeService {
         System.out.println("Généré le : " + date);
         System.out.println("========================================================");
     }
+
+    @Override
+    public List<Vehicule> getVehiculesByAgence(Long idAgence) {
+        return vehiculeRepository.getVehiculesByAgence(idAgence);
+    }
+
+    @Override
+    public List<Object[]> countVehiculesByAgence() {
+        return vehiculeRepository.countVehiculesByAgence();
+    }
 }

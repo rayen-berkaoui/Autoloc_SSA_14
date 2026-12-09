@@ -7,6 +7,8 @@ import tn.esprit.autoloc.domain.Vehicule;
 
 import java.math.BigDecimal;
 import java.util.List;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 
 public interface VehiculeRepository extends JpaRepository<Vehicule, Long> {
 
@@ -53,4 +55,13 @@ public interface VehiculeRepository extends JpaRepository<Vehicule, Long> {
 
     // 18. Tous les véhicules triés par tarif décroissant
     List<Vehicule> findAllByOrderByTarifJournalierDesc();
+
+    // ===== Atelier JPQL =====
+    // Véhicules appartenant à une agence donnée
+    @Query("SELECT v FROM Vehicule v WHERE v.agence.idAgence = :idAgence")
+    List<Vehicule> getVehiculesByAgence(@Param("idAgence") Long idAgence);
+
+    // Nombre de véhicules de chaque agence : [idAgence, nom, nombre]
+    @Query("SELECT a.idAgence, a.nom, COUNT(v) FROM Agence a LEFT JOIN a.vehicules v GROUP BY a.idAgence, a.nom")
+    List<Object[]> countVehiculesByAgence();
 }

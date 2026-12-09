@@ -14,4 +14,8 @@ public interface IReservationService {
 
     List<Reservation> findByDateDebutApres(LocalDate date);
     List<Reservation> findByDateFinAvant(LocalDate date);
+
+    // Atelier JPQL
+    List<Reservation> getReservationsByClient(Long idClient);
+    List<Object[]> countReservationsByClient();
 }
